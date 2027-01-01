@@ -25,7 +25,7 @@
 <a class="download" href="https://github.com/SuryaAssistant/orbit-desktop/releases/download/v1.1.0/Orbit.Setup.1.1.0.exe"><svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zM10 0h8v8h-8zM0 10h8v8H0zM10 10h8v8h-8z"/></svg>Unduh untuk Windows</a>
 <a href="#manfaat">Kenali Orbit ↓</a>
 </div>
-<small>Windows x64 &nbsp; · &nbsp; 133 MB &nbsp; · &nbsp; <a href="#verifikasi">Verifikasi installer</a></small>
+<small>Windows x64 &nbsp; · &nbsp; 133 MB</small>
 <figure id="demo">
 <div class="switch" role="group" aria-label="Pilih tampilan Orbit">
 <button aria-pressed="true" data-src="multi.png" data-alt="Beranda Orbit dengan grafik nilai portofolio dan setoran bersih, alokasi saham IDX dan AS, reksa dana, komoditas, kripto, dan kas, serta hasil investasi">Portofolio</button>
@@ -65,7 +65,7 @@
 <section class="wrap block faq" id="panduan">
 <div><div class="label">Panduan</div><h2>Mulai pakai Orbit</h2></div>
 <div>
-<details id="verifikasi" open><summary>Bagaimana cara memasang Orbit?</summary><p>Unduh installer Windows x64. Versi 1.1.0 belum ditandatangani secara digital. Buka PowerShell di folder unduhan dan jalankan</p><code>Get-FileHash .\Orbit.Setup.1.1.0.exe -Algorithm SHA256</code><p>Cocokkan hasilnya dengan SHA-256 di <a href="https://github.com/SuryaAssistant/orbit-desktop/releases/tag/v1.1.0">catatan rilis</a>. Jalankan installer hanya jika hasilnya sama.</p></details>
+<details open><summary>Bagaimana cara mengunduh Orbit?</summary><p>Klik <a href="https://github.com/SuryaAssistant/orbit-desktop/releases/download/v1.1.0/Orbit.Setup.1.1.0.exe">Unduh untuk Windows</a> untuk mengunduh Orbit v1.1.0 (133 MB). Aplikasi ini tersedia untuk Windows 64-bit.</p></details>
 <details><summary>Apa yang bisa saya coba pertama kali?</summary><p>Buka Chart, cari IHSG atau BBCA, lalu klik tanda plus untuk menambahkannya ke daftar pantau. Gunakan Series Compare untuk membandingkan pergerakannya. Kembali ke Beranda untuk mencatat kas dan transaksi.</p></details>
 <details><summary>Apa saja yang masuk dalam hasil investasi?</summary><p>Grafik investasi bulanan tidak memasukkan kas. Perubahan kurs ikut memengaruhi hasil, sedangkan dividen belum diperhitungkan.</p></details>
 <details><summary>Apakah harga selalu diperbarui secara langsung?</summary><p>Harga bisa tertunda. Frekuensi pembaruan dan panjang riwayat bergantung pada penyedia. Periksa status di dekat simbol aset. Harga dan berita memerlukan koneksi internet.</p></details>
@@ -75,7 +75,7 @@
 </section>
 <section id="unduh" class="block"><h2>Mulai dari aset yang kamu punya.</h2>
 <a class="download" href="https://github.com/SuryaAssistant/orbit-desktop/releases/download/v1.1.0/Orbit.Setup.1.1.0.exe">Unduh Orbit untuk Windows ↓</a>
-<small>v1.1.0 &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; <a href="#verifikasi">Verifikasi installer</a></small></section>
+<small>v1.1.0 &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; 133 MB</small></section>
 </main>
 <footer class="wrap"><a class="brand" href="./"><img src="orbit.ico" alt="">Orbit</a><a href="https://github.com/SuryaAssistant/orbit-desktop/releases">Semua rilis ↗</a><a href="https://github.com/terminal-orbit/terminal-orbit.github.io">GitHub ↗</a></footer>
 <script>
@@ -89,9 +89,6 @@ buttons.forEach(button => button.onclick = () => {
   shot.alt = button.dataset.alt
   description.textContent = button.dataset.src === 'multi.png'
     ? portfolioCaption : button.dataset.alt + '. Contoh grafik dengan data historis.'
-})
-document.querySelectorAll('a[href="#verifikasi"]').forEach(link => {
-  link.onclick = () => document.querySelector('#verifikasi').open = true
 })
 </script>
 </body>
