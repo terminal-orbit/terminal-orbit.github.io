@@ -132,12 +132,11 @@ footer{gap:15px;font-size:13px}.brand{font-size:21px}
 }
 
 @media (prefers-reduced-motion:no-preference){
-  h1 span{display:inline-block;animation:textRise .72s cubic-bezier(.2,.7,.25,1) backwards}
+  h1 > span:first-child{display:inline-block;animation:textRise .72s cubic-bezier(.2,.7,.25,1) backwards}
   h1 .accent{
     background-image:linear-gradient(105deg,#c4dfff 0%,#b0a3ff 22%,#e1baff 41%,#f5eeff 50%,#e1baff 59%,#b0a3ff 78%,#c4dfff 100%);
     background-size:250% 100%;
-    animation:textRise .72s .14s cubic-bezier(.2,.7,.25,1) backwards,
-              titleGlow 9s 1s ease-in-out infinite alternate;
+    animation:titleGlow 9s 1s ease-in-out infinite alternate;
   }
   .hero p{animation:textRise .72s .28s cubic-bezier(.2,.7,.25,1) backwards}
   .block .arrived{animation:textRise .6s cubic-bezier(.2,.7,.25,1) backwards}
@@ -145,3 +144,13 @@ footer{gap:15px;font-size:13px}.brand{font-size:21px}
 }
 @keyframes textRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes titleGlow{0%,15%{background-position:0% 50%}85%,100%{background-position:100% 50%}}
+h1 .phrases{display:grid;justify-items:center;padding-bottom:.08em}
+.phrases .accent{grid-area:1/1;opacity:0;pointer-events:none;padding-bottom:.06em}
+.phrases .active{opacity:1;pointer-events:auto}
+#rotation{position:absolute;margin-left:8px;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:50%;color:#d6ceff}
+#rotation:hover{background:#ffffff16}
+@media(prefers-reduced-motion:no-preference){
+  h1 .phrases{animation:textRise .72s .14s cubic-bezier(.2,.7,.25,1) backwards}
+  .phrases .accent{transform:translateY(.12em);transition:opacity .28s ease,transform .3s ease}
+  .phrases .active{transform:none;transition:opacity .42s .18s ease,transform .48s .18s ease}
+}

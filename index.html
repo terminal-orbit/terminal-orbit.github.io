@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orbit Desktop — Portofolio dan grafik pasar untuk Windows</title>
-<meta name="description" content="Pisahkan setoran dari hasil investasi, bandingkan saham dengan indeks, dan pantau agenda aset dalam satu aplikasi Windows.">
+<meta name="description" content="Pantau portofolio tanpa membuat akun. Catatan investasi tersimpan di perangkatmu. Bandingkan aset dan pantau agenda pasar di Orbit Desktop untuk Windows.">
 <link rel="icon" href="orbit.ico">
-<link rel="stylesheet" href="site.css?v=text1">
+<link rel="stylesheet" href="site.css?v=phrases1">
 </head>
 <body>
 <header class="wrap">
@@ -19,13 +19,20 @@
 <div class="sky" aria-hidden="true"><i></i><i></i><div class="starlight"></div><div class="space"><div class="shower"><span></span></div><div class="shower east"><span></span></div></div></div>
 <div class="wrap">
 <a class="version" href="https://github.com/SuryaAssistant/orbit-desktop/releases/tag/v1.1.0">Orbit Desktop &nbsp; · &nbsp; v1.1.0 &nbsp; ↗</a>
-<h1><span>Pantau portofoliomu.</span><br><span class="accent">Pahami perubahannya.</span></h1>
+<button id="rotation" hidden aria-label="Jeda pergantian judul" title="Jeda pergantian judul">Ⅱ</button>
+<h1 aria-label="Pantau portofoliomu. Pahami perubahannya."><span>Pantau portofoliomu.</span><br><span class="phrases" aria-hidden="true">
+  <span class="accent active">Pahami perubahannya.</span>
+  <span class="accent">Lihat porsi tiap aset.</span>
+  <span class="accent">Bandingkan tren aset.</span>
+  <span class="accent">Ikuti agenda pasar.</span>
+  <span class="accent">Mulai tanpa akun.</span>
+</span></h1>
 <p>Kelola saham Indonesia dan AS, reksa dana, emas, dan kripto dalam satu portofolio. Lihat porsi tiap aset dan bedakan hasil investasi dari setoranmu.</p>
 <div class="actions">
 <a class="download" href="https://github.com/SuryaAssistant/orbit-desktop/releases/download/v1.1.0/Orbit.Setup.1.1.0.exe"><svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zM10 0h8v8h-8zM0 10h8v8H0zM10 10h8v8h-8z"/></svg>Unduh untuk Windows</a>
 <a href="#manfaat">Kenali Orbit ↓</a>
 </div>
-<small>Windows x64 &nbsp; · &nbsp; 133 MB</small>
+<small><strong>Tanpa akun. Portofolio tersimpan di perangkatmu.</strong><br>Windows x64 &nbsp; · &nbsp; 133 MB</small>
 <figure id="demo">
 <div class="switch" role="group" aria-label="Pilih tampilan Orbit">
 <button aria-pressed="true" data-src="multi.png" data-alt="Beranda Orbit dengan grafik nilai portofolio dan setoran bersih, alokasi saham IDX dan AS, reksa dana, komoditas, kripto, dan kas, serta hasil investasi">Portofolio</button>
@@ -65,6 +72,8 @@
 <section class="wrap block faq" id="panduan">
 <div><div class="label">Panduan</div><h2>Mulai pakai Orbit</h2></div>
 <div>
+<details><summary>Di mana data portofolio saya disimpan?</summary><p>Orbit menyimpan transaksi, kas, daftar pantau, dan gambar chart di profil lokal komputer tanpa memerlukan akun. Jika perangkat hilang atau profil dihapus, catatan itu tidak bisa dipulihkan lewat login. Jaga akses ke komputer dan cadangkan data perangkat secara berkala.</p></details>
+<details><summary>Kapan Orbit menggunakan internet?</summary><p>Orbit terhubung ke penyedia harga, berita, dan agenda. Penyedia dapat menerima simbol aset yang kamu pantau. Orbit juga terhubung ke GitHub untuk memeriksa pembaruan aplikasi.</p></details>
 <details open><summary>Bagaimana cara mengunduh Orbit?</summary><p>Klik <a href="https://github.com/SuryaAssistant/orbit-desktop/releases/download/v1.1.0/Orbit.Setup.1.1.0.exe">Unduh untuk Windows</a> untuk mengunduh Orbit v1.1.0 (133 MB). Aplikasi ini tersedia untuk Windows 64-bit.</p></details>
 <details><summary>Apa yang bisa saya coba pertama kali?</summary><p>Buka Chart, cari IHSG atau BBCA, lalu klik tanda plus untuk menambahkannya ke daftar pantau. Gunakan Series Compare untuk membandingkan pergerakannya. Kembali ke Beranda untuk mencatat kas dan transaksi.</p></details>
 <details><summary>Apa saja yang masuk dalam hasil investasi?</summary><p>Grafik investasi bulanan tidak memasukkan kas. Perubahan kurs ikut memengaruhi hasil, sedangkan dividen belum diperhitungkan.</p></details>
@@ -73,12 +82,41 @@
 <details><summary>Di mana saya bisa melaporkan masalah?</summary><p>Buka <a href="https://github.com/SuryaAssistant/orbit-desktop/issues">GitHub Issues</a>. Sertakan versi aplikasi dan langkah untuk mengulangi masalah. Hapus informasi pribadi dari tangkapan layar.</p></details>
 </div>
 </section>
-<section id="unduh" class="block"><h2>Mulai dari aset yang kamu punya.</h2>
+<section id="unduh" class="block"><h2>Mulai tanpa membuat akun.</h2>
+<p>Catatan transaksi dan daftar pantaumu tersimpan di komputer yang kamu gunakan.</p>
 <a class="download" href="https://github.com/SuryaAssistant/orbit-desktop/releases/download/v1.1.0/Orbit.Setup.1.1.0.exe">Unduh Orbit untuk Windows ↓</a>
 <small>v1.1.0 &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; 133 MB</small></section>
 </main>
 <footer class="wrap"><a class="brand" href="./"><img src="orbit.ico" alt="">Orbit</a><a href="https://github.com/SuryaAssistant/orbit-desktop/releases">Semua rilis ↗</a><a href="https://github.com/terminal-orbit/terminal-orbit.github.io">GitHub ↗</a></footer>
 <script>
+{
+  const phrases = [...document.querySelectorAll('.phrases .accent')]
+  const toggle = document.querySelector('#rotation')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let current = 0, paused = false, timer
+  function select(next) {
+    phrases[current].classList.remove('active')
+    phrases[next].classList.add('active')
+    current = next
+  }
+  function syncRotation() {
+    clearInterval(timer)
+    toggle.hidden = reduced.matches
+    if (reduced.matches) return select(0)
+    if (paused || document.hidden) return
+    timer = setInterval(() => select((current + 1) % phrases.length), 4500)
+  }
+  toggle.onclick = () => {
+    paused = !paused
+    toggle.textContent = paused ? '▶' : 'Ⅱ'
+    toggle.title = paused ? 'Lanjutkan pergantian judul' : 'Jeda pergantian judul'
+    toggle.setAttribute('aria-label', toggle.title)
+    syncRotation()
+  }
+  document.addEventListener('visibilitychange', syncRotation)
+  reduced.addEventListener('change', syncRotation)
+  syncRotation()
+}
 if ('IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
