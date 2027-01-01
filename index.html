@@ -11,7 +11,7 @@
 <body>
 <header class="wrap">
 <a class="brand" href="./"><img src="orbit.ico" alt="">Orbit</a>
-<nav><a href="#manfaat">Manfaat</a><a href="#demo">Tampilan</a><a href="#panduan">Panduan</a></nav>
+<nav><a href="#pasar">Pasar</a><a href="#manfaat">Manfaat</a><a href="#demo">Tampilan</a><a href="#panduan">Panduan</a></nav>
 <a class="outline" href="#unduh">Unduh Orbit ↓</a>
 </header>
 <main>
@@ -20,7 +20,7 @@
 <div class="wrap">
 <a class="version" href="https://github.com/SuryaAssistant/orbit-desktop/releases/tag/v1.1.0">Orbit Desktop &nbsp; · &nbsp; v1.1.0 &nbsp; ↗</a>
 <h1>Pantau portofoliomu.<br><span>Pahami perubahannya.</span></h1>
-<p>Pisahkan setoran dari hasil investasi, bandingkan saham dengan indeks, dan ikuti agenda asetmu dalam satu aplikasi Windows.</p>
+<p>Pantau IHSG, reksa dana, kurs rupiah, emas, dan perak dalam satu aplikasi Windows. Lihat berapa banyak pertumbuhan portofoliomu yang berasal dari setoran dan hasil investasi.</p>
 <div class="actions">
 <a class="download" href="https://github.com/SuryaAssistant/orbit-desktop/releases/download/v1.1.0/Orbit.Setup.1.1.0.exe"><svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zM10 0h8v8h-8zM0 10h8v8H0zM10 10h8v8h-8z"/></svg>Unduh untuk Windows</a>
 <a href="#manfaat">Kenali Orbit ↓</a>
@@ -36,6 +36,21 @@
 </figure>
 </div>
 </section>
+<section class="wrap block" id="pasar">
+<div class="label">Cakupan pasar</div>
+<h2>Dari IHSG hingga emas dan perak.</h2>
+<p>Pantau indeks saham, nilai aktiva bersih (NAB) reksa dana, kurs rupiah, dan harga komoditas tanpa berpindah aplikasi. Orbit juga mencakup saham AS, ETF, obligasi, dan kripto.</p>
+<div class="market">
+<div class="choices" role="group" aria-label="Pilih pasar"></div>
+<div class="quote"><h3 id="instrument"></h3><strong id="value" aria-live="polite"></strong></div>
+<svg id="plot" role="img" aria-labelledby="instrument" tabindex="0" aria-describedby="hint"></svg>
+<div class="range"><span>1 Jul</span><span>31 Agu</span><span>30 Okt</span><span>30 Des</span></div>
+<small id="hint">Contoh historis Juli–Desember 2026. Geser pada grafik atau gunakan tombol panah untuk melihat nilai harian.</small>
+<small>Sumber data dari <a id="source"></a></small>
+</div>
+</section>
+<script src="history.js"></script>
+<script src="market.js"></script>
 <section class="wrap block" id="manfaat">
 <div class="label">Mengapa Orbit</div>
 <h2>Dari saldo ke sumber perubahan.</h2>
