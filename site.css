@@ -62,14 +62,20 @@ footer{gap:15px;font-size:13px}.brand{font-size:21px}
 #pasar h2{margin-bottom:16px}
 #pasar p{max-width:740px}
 .market{background:linear-gradient(145deg,#17182d,#0c101b);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,34px);margin-top:32px}
-.choices,.quote,.range{display:flex;flex-wrap:wrap;gap:6px}
+.choices,.quote{display:flex;flex-wrap:wrap;gap:6px}
 .choices{border-bottom:1px solid var(--line);padding-bottom:16px}
 .choices button:hover{color:white;background:#302c4c}
-.quote,.range{justify-content:space-between;align-items:center}
+.quote{justify-content:space-between;align-items:center}
 .quote{margin:22px 0}
 .quote h3{margin:0;font-size:21px}
 .quote strong{font-variant-numeric:tabular-nums;color:#c5baff}
 #plot{width:100%;height:clamp(185px,23vw,290px);display:block;touch-action:pan-y;cursor:crosshair}
-.range{color:var(--muted);font-size:13px;margin:6px 0 20px}
+.timeline,.range{position:relative}
+.range{height:40px;color:#e0e2f5;font-size:14px;font-weight:500;border-top:1px solid #ffffff38;margin-bottom:12px}
+.range span{position:absolute;top:10px;white-space:nowrap;transform:translateX(-50%)}
+.range span:first-child{transform:none}
+.range span:last-child{transform:translateX(-100%)}
+#dateTag{position:absolute;bottom:5px;transform:translateX(-50%);background:#ddd6ff;color:#171329;padding:3px 8px;font-size:13px;font-weight:650;white-space:nowrap;border-radius:5px;pointer-events:none}
+@media(max-width:580px){.range{font-size:12px}}
 .market small{display:block}
 @media(max-width:580px){.choices{display:grid;grid-template-columns:1fr 1fr}.quote{display:block;min-height:80px}.quote h3{font-size:18px}.quote strong{font-size:14px}}

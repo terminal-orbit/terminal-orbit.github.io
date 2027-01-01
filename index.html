@@ -6,7 +6,7 @@
 <title>Orbit Desktop — Portofolio dan grafik pasar untuk Windows</title>
 <meta name="description" content="Pisahkan setoran dari hasil investasi, bandingkan saham dengan indeks, dan pantau agenda aset dalam satu aplikasi Windows.">
 <link rel="icon" href="orbit.ico">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=axis2">
 </head>
 <body>
 <header class="wrap">
@@ -43,14 +43,15 @@
 <div class="market">
 <div class="choices" role="group" aria-label="Pilih pasar"></div>
 <div class="quote"><h3 id="instrument"></h3><strong id="value" aria-live="polite"></strong></div>
-<svg id="plot" role="img" aria-labelledby="instrument" tabindex="0" aria-describedby="hint"></svg>
-<div class="range"><span>1 Jul</span><span>31 Agu</span><span>30 Okt</span><span>30 Des</span></div>
+<div class="timeline"><svg id="plot" role="img" aria-labelledby="instrument" tabindex="0" aria-describedby="hint"></svg>
+<span id="dateTag" aria-hidden="true"></span></div>
+<div class="range" aria-label="Sumbu waktu"></div>
 <small id="hint">Contoh historis Juli–Desember 2026. Geser pada grafik atau gunakan tombol panah untuk melihat nilai harian.</small>
 <small>Sumber data dari <a id="source"></a></small>
 </div>
 </section>
 <script src="history.js"></script>
-<script src="market.js"></script>
+<script src="market.js?v=axis2"></script>
 <section class="wrap block" id="manfaat">
 <div class="label">Mengapa Orbit</div>
 <h2>Dari saldo ke sumber perubahan.</h2>
