@@ -20,7 +20,7 @@ nav,footer,p,figcaption,small{color:var(--muted)}
 .version{display:inline-block;color:#d6ceff;font-size:13px;border:1px solid #b79dff42;background:#a39aff10;padding:5px 14px;border-radius:30px}
 h1,h2,h3{line-height:1.1;letter-spacing:-.05em;margin:0;text-wrap:balance}
 h1{font-size:clamp(36px,6vw,80px);margin:22px 0}
-h1 span{background:linear-gradient(100deg,#c4dfff,#b0a3ff 50%,#e1baff);background-clip:text;color:transparent}
+h1 .accent{background:linear-gradient(100deg,#c4dfff,#b0a3ff 50%,#e1baff);background-clip:text;color:transparent}
 .hero p{max-width:655px;margin:auto;font-size:clamp(17px,1.5vw,20px);text-wrap:pretty}
 .actions{justify-content:center;margin:28px auto 14px}
 .download{display:inline-flex;justify-content:center;gap:12px;background:#d6ceff;color:#16122b;padding:14px 24px;border-radius:12px;font-weight:650;font-size:16px;box-shadow:0 6px 32px #9276ff24}
@@ -130,3 +130,18 @@ footer{gap:15px;font-size:13px}.brand{font-size:21px}
   4.5%{opacity:.8}
   6%,100%{transform:translate(-35vw,22vw) rotate(-32deg);opacity:0}
 }
+
+@media (prefers-reduced-motion:no-preference){
+  h1 span{display:inline-block;animation:textRise .72s cubic-bezier(.2,.7,.25,1) backwards}
+  h1 .accent{
+    background-image:linear-gradient(105deg,#c4dfff 0%,#b0a3ff 22%,#e1baff 41%,#f5eeff 50%,#e1baff 59%,#b0a3ff 78%,#c4dfff 100%);
+    background-size:250% 100%;
+    animation:textRise .72s .14s cubic-bezier(.2,.7,.25,1) backwards,
+              titleGlow 9s 1s ease-in-out infinite alternate;
+  }
+  .hero p{animation:textRise .72s .28s cubic-bezier(.2,.7,.25,1) backwards}
+  .block .arrived{animation:textRise .6s cubic-bezier(.2,.7,.25,1) backwards}
+  .block h2.arrived{animation-delay:.08s}
+}
+@keyframes textRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes titleGlow{0%,15%{background-position:0% 50%}85%,100%{background-position:100% 50%}}

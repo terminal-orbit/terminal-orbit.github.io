@@ -6,7 +6,7 @@
 <title>Orbit Desktop — Portofolio dan grafik pasar untuk Windows</title>
 <meta name="description" content="Pisahkan setoran dari hasil investasi, bandingkan saham dengan indeks, dan pantau agenda aset dalam satu aplikasi Windows.">
 <link rel="icon" href="orbit.ico">
-<link rel="stylesheet" href="site.css?v=meteors3">
+<link rel="stylesheet" href="site.css?v=text1">
 </head>
 <body>
 <header class="wrap">
@@ -19,7 +19,7 @@
 <div class="sky" aria-hidden="true"><i></i><i></i><div class="starlight"></div><div class="space"><div class="shower"><span></span></div><div class="shower east"><span></span></div></div></div>
 <div class="wrap">
 <a class="version" href="https://github.com/SuryaAssistant/orbit-desktop/releases/tag/v1.1.0">Orbit Desktop &nbsp; · &nbsp; v1.1.0 &nbsp; ↗</a>
-<h1>Pantau portofoliomu.<br><span>Pahami perubahannya.</span></h1>
+<h1><span>Pantau portofoliomu.</span><br><span class="accent">Pahami perubahannya.</span></h1>
 <p>Kelola saham Indonesia dan AS, reksa dana, emas, dan kripto dalam satu portofolio. Lihat porsi tiap aset dan bedakan hasil investasi dari setoranmu.</p>
 <div class="actions">
 <a class="download" href="https://github.com/SuryaAssistant/orbit-desktop/releases/download/v1.1.0/Orbit.Setup.1.1.0.exe"><svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zM10 0h8v8h-8zM0 10h8v8H0zM10 10h8v8h-8z"/></svg>Unduh untuk Windows</a>
@@ -79,6 +79,16 @@
 </main>
 <footer class="wrap"><a class="brand" href="./"><img src="orbit.ico" alt="">Orbit</a><a href="https://github.com/SuryaAssistant/orbit-desktop/releases">Semua rilis ↗</a><a href="https://github.com/terminal-orbit/terminal-orbit.github.io">GitHub ↗</a></footer>
 <script>
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entry.target.classList.add('arrived')
+      reveal.unobserve(entry.target)
+    }
+  }, {threshold: 0.15})
+  document.querySelectorAll('.block h2, .block .label, .grid h3').forEach(el => reveal.observe(el))
+}
 const buttons = document.querySelectorAll('.switch button')
 const shot = document.querySelector('#shot')
 const description = document.querySelector('#description')
