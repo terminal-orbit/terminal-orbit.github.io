@@ -84,43 +84,19 @@ footer{gap:15px;font-size:13px}.brand{font-size:21px}
   .switch button{font-size:13px;padding:10px 4px;line-height:1.25}
 }
 
-.sky{pointer-events:none;mask-image:linear-gradient(transparent,#000 6%,#000 72%,transparent)}
-.space{position:absolute;inset:0 0 auto;height:530px;mask-image:linear-gradient(90deg,black 16%,transparent 24% 76%,black 84%)}
-.space path{fill:none;stroke:#b5bfff48;stroke-width:1}
-.planet{position:absolute;top:0;left:0;offset-rotate:0deg;border-radius:50%;aspect-ratio:1}
-.violet{
-  width:clamp(44px,5.8vw,96px);offset-distance:55%;
-  background:radial-gradient(circle at 78% 24%,#f3dcff 0%,#ba91fa 14%,#8252cb 36%,#382370 60%,#100d28 79%);
-  box-shadow:inset -2px 2px 3px #ffedffad,0 0 32px #9761ed55;
-}
-.violet:after{
-  content:"";position:absolute;inset:34% -38%;border:3px solid #cebaffb3;
-  border-radius:50%;transform:rotate(-24deg);
-  clip-path:polygon(0 0,22% 0,22% 50%,78% 50%,78% 0,100% 0,100% 100%,0 100%);
-  box-shadow:0 2px 0 #a689ff66,0 5px 0 #a689ff38;
-}
-.ice{
-  width:clamp(32px,4vw,68px);offset-distance:43%;
-  background:radial-gradient(circle at 24% 25%,#e1f8ff,#79d6fc 17%,#4472bc 42%,#1a275b 65%,#0b0d25 80%);
-  box-shadow:inset 2px 2px 3px #cffaffbd,0 0 30px #5baaff50;
-}
-.shower{position:absolute;inset:0;overflow:hidden}
-.east{transform:scaleX(-1)}
-.shower span{position:absolute;top:13%;left:22%;width:clamp(55px,10vw,175px);height:2px;background:linear-gradient(90deg,white,#a0c7ff99 22%,transparent);opacity:0}
-.shower span:before{content:"";position:absolute;top:-1px;width:4px;height:4px;background:#fff;border-radius:50%;box-shadow:0 0 8px 2px #9ed0ff}
-@media(max-width:1000px){
-  .space{height:475px;mask-image:linear-gradient(90deg,black 11%,transparent 18% 82%,black 89%)}
-}
-@media(max-width:760px){
-  .space{height:108px;mask-image:linear-gradient(90deg,black 18%,transparent 25% 75%,black 82%)}
-  .sky{mask-image:linear-gradient(transparent,#000 4%,#000 72%,transparent)}
-  .violet{width:31px}.violet:after{border-width:1.5px}.ice{width:23px}
-}
+/* Subtle motion behind the hero, keeping the controls unobstructed. */
+.sky{pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
-  .violet{animation:travel 17s ease-in-out -9s infinite alternate}
-  .ice{animation:travel 21s ease-in-out -13s infinite alternate-reverse}
-  .shower span{animation:meteor 24s linear 2s infinite}
-  .east span{animation:meteor 31s linear 14s infinite}
+  .sky i::after{
+    content:"";position:absolute;width:7px;height:7px;border-radius:50%;
+    background:#f7f5ff;box-shadow:0 0 5px 2px #cabfff,0 0 22px 7px #896aff88;
+    offset-path:ellipse(50% 50% at 50% 50%);
+    animation:orbitPass 26s ease-in-out -6s infinite alternate;
+  }
+  .sky i+i::after{
+    width:5px;height:5px;box-shadow:0 0 5px 2px #9cdaff,0 0 22px 6px #558cff88;
+    animation:orbitPass 33s ease-in-out -9s infinite alternate-reverse;
+  }
   .starlight{
     position:absolute;inset:-70px 0;
     background:radial-gradient(2px 2px at 13% 25%,#e9e4ff,transparent) 0 0/213px 187px,
@@ -131,27 +107,26 @@ footer{gap:15px;font-size:13px}.brand{font-size:21px}
   }
   .sky::before{animation:twinkle 5s ease-in-out infinite alternate}
 }
+@keyframes orbitPass{
+  0%{offset-distance:62%;opacity:0}
+  12%,88%{opacity:1}
+  100%{offset-distance:88%;opacity:0}
+}
 @keyframes drift{from{transform:translateY(36px);opacity:.5}to{transform:translateY(-46px);opacity:1}}
 @keyframes twinkle{from{opacity:.38}to{opacity:1}}
-@keyframes travel{from{offset-distance:32%}to{offset-distance:77%}}
+
+.space{position:absolute;inset:0 0 auto;height:530px;mask-image:linear-gradient(90deg,black 16%,transparent 24% 76%,black 84%)}
+.shower{position:absolute;inset:0;overflow:hidden}
+.east{transform:scaleX(-1)}
+.shower span{position:absolute;top:13%;left:22%;width:clamp(55px,10vw,175px);height:2px;background:linear-gradient(90deg,white,#a0c7ff99 22%,transparent);opacity:0}
+.shower span:before{content:"";position:absolute;top:-1px;width:4px;height:4px;background:#fff;border-radius:50%;box-shadow:0 0 8px 2px #9ed0ff}
+@media(prefers-reduced-motion:no-preference){
+  .shower span{animation:meteor 24s linear 2s infinite}
+  .east span{animation:meteor 31s linear 14s infinite}
+}
 @keyframes meteor{
   0%{transform:translate(0,0) rotate(-32deg);opacity:0}
   1%{opacity:1}
   4.5%{opacity:.8}
   6%,100%{transform:translate(-35vw,22vw) rotate(-32deg);opacity:0}
 }
-@media(min-width:761px) and (max-width:1100px){
-  .hero p{max-width: min(62vw,655px)}
-}
-@media(max-width:760px){
-  .space{height:94px}
-  .shower span{top:26%}
-}
-@media(max-width:370px){
-  .space{height:82px}
-  .violet{width:24px}
-}
-@media(max-width:760px) and (prefers-reduced-motion:no-preference){
-  .space .planet{animation-name:shortTravel}
-}
-@keyframes shortTravel{from{offset-distance:39%}to{offset-distance:60%}}
