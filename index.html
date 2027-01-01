@@ -6,7 +6,7 @@
 <title>Orbit Desktop — Portofolio dan grafik pasar untuk Windows</title>
 <meta name="description" content="Pisahkan setoran dari hasil investasi, bandingkan saham dengan indeks, dan pantau agenda aset dalam satu aplikasi Windows.">
 <link rel="icon" href="orbit.ico">
-<link rel="stylesheet" href="site.css?v=portfolio1">
+<link rel="stylesheet" href="site.css?v=orbitmotion1">
 </head>
 <body>
 <header class="wrap">
@@ -16,11 +16,11 @@
 </header>
 <main>
 <section class="hero">
-<div class="sky" aria-hidden="true"><i></i><i></i></div>
+<div class="sky" aria-hidden="true"><i></i><i></i><div class="starlight"></div></div>
 <div class="wrap">
 <a class="version" href="https://github.com/SuryaAssistant/orbit-desktop/releases/tag/v1.1.0">Orbit Desktop &nbsp; · &nbsp; v1.1.0 &nbsp; ↗</a>
 <h1>Pantau portofoliomu.<br><span>Pahami perubahannya.</span></h1>
-<p>Pantau IHSG, reksa dana, kurs rupiah, emas, dan perak dalam satu aplikasi Windows. Lihat berapa banyak pertumbuhan portofoliomu yang berasal dari setoran dan hasil investasi.</p>
+<p>Kelola saham Indonesia dan AS, reksa dana, emas, dan kripto dalam satu portofolio. Lihat porsi tiap aset dan bedakan hasil investasi dari setoranmu.</p>
 <div class="actions">
 <a class="download" href="https://github.com/SuryaAssistant/orbit-desktop/releases/download/v1.1.0/Orbit.Setup.1.1.0.exe"><svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zM10 0h8v8h-8zM0 10h8v8H0zM10 10h8v8h-8z"/></svg>Unduh untuk Windows</a>
 <a href="#manfaat">Kenali Orbit ↓</a>
@@ -28,12 +28,12 @@
 <small>Windows x64 &nbsp; · &nbsp; 133 MB &nbsp; · &nbsp; <a href="#verifikasi">Verifikasi installer</a></small>
 <figure id="demo">
 <div class="switch" role="group" aria-label="Pilih tampilan Orbit">
-<button aria-pressed="true" data-src="portfolio.png" data-alt="Beranda Orbit dengan grafik nilai portofolio dan setoran bersih, alokasi saham dan kas, serta hasil investasi">Portofolio</button>
+<button aria-pressed="true" data-src="multi.png" data-alt="Beranda Orbit dengan grafik nilai portofolio dan setoran bersih, alokasi saham IDX dan AS, reksa dana, komoditas, kripto, dan kas, serta hasil investasi">Portofolio</button>
 <button aria-pressed="false" data-src="ihsg.png" data-alt="Grafik IHSG dengan volume, indikator dan daftar pantau">Pantau IHSG</button>
 <button aria-pressed="false" data-src="compare.png" data-alt="Grafik perbandingan AAPL dan indeks S&amp;P 500">AAPL vs S&amp;P 500</button>
 </div>
-<a id="zoom" href="portfolio.png"><img id="shot" src="portfolio.png" alt="Beranda Orbit dengan grafik nilai portofolio dan setoran bersih, alokasi saham dan kas, serta hasil investasi"></a>
-<figcaption><span id="description" aria-live="polite">Bandingkan nilai portofolio dengan setoran bersih dan lihat alokasi aset. Transaksi dalam contoh ini fiktif.</span> Klik gambar untuk memperbesar.</figcaption>
+<a id="zoom" href="multi.png"><img id="shot" src="multi.png" alt="Beranda Orbit dengan grafik nilai portofolio dan setoran bersih, alokasi saham IDX dan AS, reksa dana, komoditas, kripto, dan kas, serta hasil investasi"></a>
+<figcaption><span id="description" aria-live="polite">Portofolio simulasi ini berisi BBCA, Apple, ABF IBI Fund, emas berjangka, Bitcoin, dan kas. Emas masuk kategori Komoditas.</span> Klik gambar untuk memperbesar.</figcaption>
 </figure>
 </div>
 </section>
@@ -87,7 +87,7 @@ buttons.forEach(button => button.onclick = () => {
   buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)))
   shot.src = document.querySelector('#zoom').href = button.dataset.src
   shot.alt = button.dataset.alt
-  description.textContent = button.dataset.src === 'portfolio.png'
+  description.textContent = button.dataset.src === 'multi.png'
     ? portfolioCaption : button.dataset.alt + '. Contoh grafik dengan data historis.'
 })
 document.querySelectorAll('a[href="#verifikasi"]').forEach(link => {

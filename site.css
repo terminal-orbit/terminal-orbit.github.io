@@ -83,3 +83,34 @@ footer{gap:15px;font-size:13px}.brand{font-size:21px}
   .switch{display:grid;grid-template-columns:auto auto auto;align-items:stretch}
   .switch button{font-size:13px;padding:10px 4px;line-height:1.25}
 }
+
+/* Subtle motion behind the hero, keeping the controls unobstructed. */
+.sky{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .sky i::after{
+    content:"";position:absolute;width:7px;height:7px;border-radius:50%;
+    background:#f7f5ff;box-shadow:0 0 5px 2px #cabfff,0 0 22px 7px #896aff88;
+    offset-path:ellipse(50% 50% at 50% 50%);
+    animation:orbitPass 26s ease-in-out -6s infinite alternate;
+  }
+  .sky i+i::after{
+    width:5px;height:5px;box-shadow:0 0 5px 2px #9cdaff,0 0 22px 6px #558cff88;
+    animation:orbitPass 33s ease-in-out -9s infinite alternate-reverse;
+  }
+  .starlight{
+    position:absolute;inset:-70px 0;
+    background:radial-gradient(2px 2px at 13% 25%,#e9e4ff,transparent) 0 0/213px 187px,
+      radial-gradient(1.7px 1.7px at 80% 55%,#a8dfff,transparent) 0 0/167px 239px,
+      radial-gradient(ellipse 46% 34% at 35% 57%,#7353d733,transparent);
+    mask-image:linear-gradient(90deg,black,transparent 38% 62%,black);
+    animation:drift 20s ease-in-out infinite alternate;
+  }
+  .sky::before{animation:twinkle 5s ease-in-out infinite alternate}
+}
+@keyframes orbitPass{
+  0%{offset-distance:62%;opacity:0}
+  12%,88%{opacity:1}
+  100%{offset-distance:88%;opacity:0}
+}
+@keyframes drift{from{transform:translateY(36px);opacity:.5}to{transform:translateY(-46px);opacity:1}}
+@keyframes twinkle{from{opacity:.38}to{opacity:1}}
