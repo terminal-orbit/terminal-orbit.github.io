@@ -79,3 +79,7 @@ footer{gap:15px;font-size:13px}.brand{font-size:21px}
 @media(max-width:580px){.range{font-size:12px}}
 .market small{display:block}
 @media(max-width:580px){.choices{display:grid;grid-template-columns:1fr 1fr}.quote{display:block;min-height:80px}.quote h3{font-size:18px}.quote strong{font-size:14px}}
+@media(max-width:520px){
+  .switch{display:grid;grid-template-columns:auto auto auto;align-items:stretch}
+  .switch button{font-size:13px;padding:10px 4px;line-height:1.25}
+}

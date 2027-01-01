@@ -6,7 +6,7 @@
 <title>Orbit Desktop — Portofolio dan grafik pasar untuk Windows</title>
 <meta name="description" content="Pisahkan setoran dari hasil investasi, bandingkan saham dengan indeks, dan pantau agenda aset dalam satu aplikasi Windows.">
 <link rel="icon" href="orbit.ico">
-<link rel="stylesheet" href="site.css?v=axis2">
+<link rel="stylesheet" href="site.css?v=portfolio1">
 </head>
 <body>
 <header class="wrap">
@@ -27,12 +27,13 @@
 </div>
 <small>Windows x64 &nbsp; · &nbsp; 133 MB &nbsp; · &nbsp; <a href="#verifikasi">Verifikasi installer</a></small>
 <figure id="demo">
-<div class="switch" role="group" aria-label="Pilih contoh grafik">
-<button aria-pressed="true" data-src="ihsg.png" data-alt="Grafik IHSG dengan volume, indikator dan daftar pantau">Pantau IHSG</button>
+<div class="switch" role="group" aria-label="Pilih tampilan Orbit">
+<button aria-pressed="true" data-src="portfolio.png" data-alt="Beranda Orbit dengan grafik nilai portofolio dan setoran bersih, alokasi saham dan kas, serta hasil investasi">Portofolio</button>
+<button aria-pressed="false" data-src="ihsg.png" data-alt="Grafik IHSG dengan volume, indikator dan daftar pantau">Pantau IHSG</button>
 <button aria-pressed="false" data-src="compare.png" data-alt="Grafik perbandingan AAPL dan indeks S&amp;P 500">AAPL vs S&amp;P 500</button>
 </div>
-<a id="zoom" href="ihsg.png"><img id="shot" src="ihsg.png" alt="Grafik IHSG dengan volume, indikator dan daftar pantau"></a>
-<figcaption>Contoh tampilan Orbit Midnight dengan data historis. Klik gambar untuk memperbesar.</figcaption>
+<a id="zoom" href="portfolio.png"><img id="shot" src="portfolio.png" alt="Beranda Orbit dengan grafik nilai portofolio dan setoran bersih, alokasi saham dan kas, serta hasil investasi"></a>
+<figcaption><span id="description" aria-live="polite">Bandingkan nilai portofolio dengan setoran bersih dan lihat alokasi aset. Transaksi dalam contoh ini fiktif.</span> Klik gambar untuk memperbesar.</figcaption>
 </figure>
 </div>
 </section>
@@ -80,10 +81,14 @@
 <script>
 const buttons = document.querySelectorAll('.switch button')
 const shot = document.querySelector('#shot')
+const description = document.querySelector('#description')
+const portfolioCaption = description.textContent
 buttons.forEach(button => button.onclick = () => {
   buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)))
   shot.src = document.querySelector('#zoom').href = button.dataset.src
   shot.alt = button.dataset.alt
+  description.textContent = button.dataset.src === 'portfolio.png'
+    ? portfolioCaption : button.dataset.alt + '. Contoh grafik dengan data historis.'
 })
 document.querySelectorAll('a[href="#verifikasi"]').forEach(link => {
   link.onclick = () => document.querySelector('#verifikasi').open = true
